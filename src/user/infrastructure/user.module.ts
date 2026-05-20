@@ -4,6 +4,7 @@ import { BcryptjsHashProvider } from "./hash-provider/bcryptjs-hash.provider";
 import { HashProvider } from "@/shared/application/providers/hash-provider";
 import { UserRepository } from "../domain/repositories/user.respository";
 import { SignUpUseCase } from "../application/use-cases/signup.use-case";
+import { GetUserByIdUseCase } from "../application/use-cases/get-user-by-id.use-case";
 import { PrismaService } from "@/shared/infrastructure/database/prisma/prisma.service";
 import { UserPrismaRepository } from "@/shared/infrastructure/database/prisma/repositories/user-prisma.repository";
 
@@ -35,6 +36,13 @@ import { UserPrismaRepository } from "@/shared/infrastructure/database/prisma/re
         return new SignUpUseCase.UseCase(userRepository, hashProvider);
       },
       inject: ["UserRepository", "HashProvider"]
+    },
+    {
+      provide: GetUserByIdUseCase.UseCase,
+      useFactory: (userRepository: UserRepository.Repository) => {
+        return new GetUserByIdUseCase.UseCase(userRepository);
+      },
+      inject: ["UserRepository"]
     }
   ]
 })
