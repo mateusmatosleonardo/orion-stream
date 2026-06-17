@@ -12,9 +12,7 @@ export namespace GetUserByIdUseCase {
     id: string;
     name: string;
     email: string;
-    phone: string;
-    cpf: string;
-    password: string;
+    timezone: string;
     created_at: Date;
     updated_at: Date;
   };

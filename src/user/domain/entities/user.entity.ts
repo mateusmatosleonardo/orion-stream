@@ -3,9 +3,7 @@ import { Entity } from "@/shared/domain/entities/entity";
 export type UserProps = {
   name: string;
   email: string;
-  phone: string;
-  cpf: string;
-  password: string;
+  timezone: string;
   created_at?: Date;
   updated_at?: Date;
 };
@@ -28,16 +26,8 @@ export class UserEntity extends Entity<UserProps> {
     return this.props.email;
   }
 
-  get phone() {
-    return this.props.phone;
-  }
-
-  get cpf() {
-    return this.props.cpf;
-  }
-
-  get password() {
-    return this.props.password;
+  get timezone() {
+    return this.props.timezone;
   }
 
   get createdAt() {
@@ -59,16 +49,8 @@ export class UserEntity extends Entity<UserProps> {
     this.props.email = email;
   }
 
-  private set phone(phone: string) {
-    this.props.phone = phone;
-  }
-
-  private set cpf(cpf: string) {
-    this.props.cpf = cpf;
-  }
-
-  private set password(password: string) {
-    this.props.password = password;
+  private set timezone(timezone: string) {
+    this.props.timezone = timezone;
   }
 
   toJSON(): Required<{ id: string } & UserProps> {

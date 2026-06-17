@@ -13,20 +13,6 @@ export class UserPrismaRepository implements UserRepository.Repository {
     return user ? UserModelMapper.toEntity(user) : null;
   }
 
-  async findByPhone(phone: string): Promise<UserEntity | null> {
-    const user = await this.prismaService.user.findUnique({
-      where: { phone }
-    });
-    return user ? UserModelMapper.toEntity(user) : null;
-  }
-
-  async findByCpf(cpf: string): Promise<UserEntity | null> {
-    const user = await this.prismaService.user.findUnique({
-      where: { cpf }
-    });
-    return user ? UserModelMapper.toEntity(user) : null;
-  }
-
   async findById(id: string): Promise<UserEntity | null> {
     const user = await this.prismaService.user.findUnique({
       where: { id }
@@ -41,9 +27,7 @@ export class UserPrismaRepository implements UserRepository.Repository {
         id: entity.id,
         name: entity.name,
         email: entity.email,
-        phone: entity.phone,
-        cpf: entity.cpf,
-        password: entity.password
+        timezone: entity.timezone
       }
     });
     return UserModelMapper.toEntity(user);

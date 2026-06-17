@@ -10,11 +10,32 @@ model User {
     id         String   @id @default(uuid()) @db.Uuid
     name       String   @db.VarChar(255)
     email      String   @unique @db.VarChar(255)
-    phone      String   @unique @db.VarChar(11)
-    cpf        String   @unique @db.VarChar(11)
-    password   String   @db.VarChar(255)
+    timezone   String   @default("America/Sao_Paulo")
     created_at DateTime @default(now()) @db.Timestamptz
     updated_at DateTime @updatedAt @db.Timestamptz
 
+    reminders Reminder[]
+
     @@map("users")
+}
+
+enum ScheduleType {
+    ONCE
+    DAILY
+}
+
+model Reminder {
+    id            String       @id @default(uuid()) @db.Uuid
+    user_id       String       @db.Uuid
+    title         String       @db.VarChar(255)
+    description   String?
+    schedule_type ScheduleType @default(ONCE)
+    time          DateTime     @db.Timestamptz
+    enabled       Boolean      @default(true)
+    created_at    DateTime     @default(now()) @db.Timestamptz
+    updated_at    DateTime     @updatedAt @db.Timestamptz
+
+    user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+    @@map("reminders")
 }

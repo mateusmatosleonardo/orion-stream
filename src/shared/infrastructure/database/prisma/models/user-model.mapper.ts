@@ -6,9 +6,7 @@ export class UserModelMapper {
     const data = {
       name: model.name,
       email: model.email,
-      phone: model.phone,
-      cpf: model.cpf,
-      password: model.password,
+      timezone: model.timezone,
       created_at: model.created_at,
       updated_at: model.updated_at
     };
