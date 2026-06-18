@@ -3,6 +3,7 @@ import { ReminderController } from "./reminder.controller";
 import { ReminderRepository } from "../domain/repositories/reminder.repository";
 import { CreateReminderUseCase } from "../application/use-cases/create-reminder.use-case";
 import { GetReminderByIdUseCase } from "../application/use-cases/get-reminder-by-id.use-case";
+import { GetRemindersByUserIdUseCase } from "../application/use-cases/get-reminders-by-user-id.use-case";
 import { PrismaService } from "@/shared/infrastructure/database/prisma/prisma.service";
 import { ReminderPrismaRepository } from "@/shared/infrastructure/database/prisma/repositories/reminder-prisma.repository";
 
@@ -32,6 +33,13 @@ import { ReminderPrismaRepository } from "@/shared/infrastructure/database/prism
       provide: GetReminderByIdUseCase.UseCase,
       useFactory: (reminderRepository: ReminderRepository.Repository) => {
         return new GetReminderByIdUseCase.UseCase(reminderRepository);
+      },
+      inject: ["ReminderRepository"]
+    },
+    {
+      provide: GetRemindersByUserIdUseCase.UseCase,
+      useFactory: (reminderRepository: ReminderRepository.Repository) => {
+        return new GetRemindersByUserIdUseCase.UseCase(reminderRepository);
       },
       inject: ["ReminderRepository"]
     }

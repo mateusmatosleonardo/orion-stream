@@ -12,7 +12,7 @@ export class CreateUserDto implements CreateUserUseCase.Input {
   @IsString()
   @IsNotEmpty()
   @MaxLength(255)
-  @MinLength(2)
+  @MinLength(4)
   name!: string;
 
   @IsString()

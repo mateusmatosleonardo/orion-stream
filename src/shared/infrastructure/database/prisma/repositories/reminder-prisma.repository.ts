@@ -2,7 +2,6 @@ import { ReminderRepository } from "@/reminder/domain/repositories/reminder.repo
 import { PrismaService } from "../prisma.service";
 import { ReminderEntity } from "@/reminder/domain/entities/reminder.entity";
 import { ReminderModelMapper } from "../models/reminder-model.mapper";
-import { ScheduleType as PrismaScheduleType } from "@prisma/client";
 
 export class ReminderPrismaRepository
   implements ReminderRepository.Repository
@@ -33,7 +32,7 @@ export class ReminderPrismaRepository
         user_id: entity.userId,
         title: entity.title,
         description: entity.description,
-        schedule_type: entity.scheduleType as PrismaScheduleType,
+        schedule_type: entity.scheduleType,
         time: entity.time,
         enabled: entity.enabled
       }
