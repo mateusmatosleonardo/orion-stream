@@ -11,27 +11,26 @@ import {
 } from "class-validator";
 
 export class SignUpDto implements SignUpUseCase.Input {
+  @MaxLength(255, { message: "Nome deve ter no máximo 255 caracteres" })
+  @MinLength(4, { message: "Nome deve ter no mínimo 4 caracteres" })
   @IsString({ message: "Nome deve ser uma string" })
   @IsNotEmpty({ message: "Nome é obrigatório" })
-  @MinLength(4, { message: "Nome deve ter no mínimo 4 caracteres" })
-  @MaxLength(255, { message: "Nome deve ter no máximo 255 caracteres" })
   name!: string;
 
-  @IsNotEmpty({ message: "E-mail é obrigatório" })
-  @IsEmail({}, { message: "E-mail inválido" })
   @MaxLength(255, { message: "E-mail deve ter no máximo 255 caracteres" })
+  @IsEmail({}, { message: "E-mail inválido" })
+  @IsNotEmpty({ message: "E-mail é obrigatório" })
   email!: string;
 
-  @IsNotEmpty({ message: "Número de telefone é obrigatório" })
   @IsPhoneNumber("BR", { message: "Número de telefone inválido" })
+  @IsNotEmpty({ message: "Número de telefone é obrigatório" })
   phone!: string;
 
+  @MaxLength(11, { message: "CPF deve ter no máximo 11 caracteres" })
   @IsString({ message: "CPF deve ser uma string" })
   @IsNotEmpty({ message: "CPF é obrigatório" })
-  @MaxLength(11, { message: "CPF deve ter no máximo 11 caracteres" })
   cpf!: string;
 
-  @IsNotEmpty({ message: "Senha é obrigatória" })
   @IsStrongPassword(
     {
       minLength: 8,
@@ -42,5 +41,6 @@ export class SignUpDto implements SignUpUseCase.Input {
     },
     { message: "Senha deve ser uma senha forte" }
   )
+  @IsNotEmpty({ message: "Senha é obrigatória" })
   password!: string;
 }
