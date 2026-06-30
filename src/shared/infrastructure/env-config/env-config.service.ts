@@ -17,4 +17,12 @@ export class EnvConfigService implements EnvConfig {
   getDatabaseUrl(): string {
     return this.configService.get<string>("DATABASE_URL") as string;
   }
+
+  getJwtSecret(): string {
+    return this.configService.get<string>("JWT_SECRET") as string;
+  }
+
+  getJwtExpiresIn(): string {
+    return this.configService.get<string>("JWT_EXPIRES_IN") as string;
+  }
 }
