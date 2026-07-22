@@ -3,7 +3,7 @@ export interface EnvConfig {
   getNodeEnv(): string;
   getDatabaseUrl(): string;
   getJwtSecret(): string;
-  // getJwtRefreshSecret(): string;
   getJwtExpiresIn(): string;
+  // getJwtRefreshSecret(): string;
   // getJwtRefreshExpiresIn(): string;
 }

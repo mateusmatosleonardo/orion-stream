@@ -7,9 +7,10 @@ import { SignUpUseCase } from "../application/use-cases/signup.use-case";
 import { GetUserByIdUseCase } from "../application/use-cases/get-user-by-id.use-case";
 import { PrismaService } from "@/shared/infrastructure/database/prisma/prisma.service";
 import { UserPrismaRepository } from "@/shared/infrastructure/database/prisma/repositories/user-prisma.repository";
+import { AuthModule } from "@/auth/infrastructure/auth.module";
 
 @Module({
-  imports: [],
+  imports: [AuthModule],
   controllers: [UserController],
   providers: [
     {

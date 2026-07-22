@@ -4,7 +4,8 @@ import { ConfigModule, ConfigModuleOptions } from "@nestjs/config";
 import { EnvConfigService } from "./env-config.service";
 
 @Module({
-  providers: [EnvConfigService]
+  providers: [EnvConfigService],
+  exports: [EnvConfigService]
 })
 export class EnvConfigModule {
   static forRoot(options: ConfigModuleOptions = {}): DynamicModule {

@@ -3,7 +3,6 @@ import { NotFoundException } from "@/shared/application/errors/http-exceptions/n
 import { UseCase as DefaultUseCase } from "@/shared/application/use-cases/use-case";
 import { UserRepository } from "@/user/domain/repositories/user.respository";
 import { PlayerPosition } from "@/user/domain/enums/player-position.enum";
-import { UserRole } from "@/user/domain/enums/user-role.enum";
 
 export namespace GetUserByIdUseCase {
   export type Input = {
@@ -16,8 +15,6 @@ export namespace GetUserByIdUseCase {
     nick: string;
     email: string;
     position: PlayerPosition;
-    role: UserRole;
-    password: string;
     created_at: Date;
     updated_at: Date;
   };
@@ -42,7 +39,15 @@ export namespace GetUserByIdUseCase {
         throw new NotFoundException("User not found");
       }
 
-      return user.toJSON();
+      return {
+        id: user.id,
+        name: user.name,
+        nick: user.nick,
+        email: user.email,
+        position: user.position,
+        created_at: user.createdAt as Date,
+        updated_at: user.updatedAt as Date
+      };
     }
   }
 }
