@@ -11,16 +11,9 @@ export class InMemoryUserRepository implements UserRepository.Repository {
     return Promise.resolve(user || null);
   }
 
-  findByPhone(phone: string): Promise<UserEntity | null> {
+  findByNick(nick: string): Promise<UserEntity | null> {
     const user = Array.from(this.users.values()).find(
-      (user) => user.phone === phone
-    );
-    return Promise.resolve(user || null);
-  }
-
-  findByCpf(cpf: string): Promise<UserEntity | null> {
-    const user = Array.from(this.users.values()).find(
-      (user) => user.cpf === cpf
+      (user) => user.nick === nick
     );
     return Promise.resolve(user || null);
   }

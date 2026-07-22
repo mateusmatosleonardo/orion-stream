@@ -2,6 +2,8 @@ import { BadRequestException } from "@/shared/application/errors/http-exceptions
 import { NotFoundException } from "@/shared/application/errors/http-exceptions/not-found.exception";
 import { UseCase as DefaultUseCase } from "@/shared/application/use-cases/use-case";
 import { UserRepository } from "@/user/domain/repositories/user.respository";
+import { PlayerPosition } from "@/user/domain/enums/player-position.enum";
+import { UserRole } from "@/user/domain/enums/user-role.enum";
 
 export namespace GetUserByIdUseCase {
   export type Input = {
@@ -11,9 +13,10 @@ export namespace GetUserByIdUseCase {
   export type Output = {
     id: string;
     name: string;
+    nick: string;
     email: string;
-    phone: string;
-    cpf: string;
+    position: PlayerPosition;
+    role: UserRole;
     password: string;
     created_at: Date;
     updated_at: Date;

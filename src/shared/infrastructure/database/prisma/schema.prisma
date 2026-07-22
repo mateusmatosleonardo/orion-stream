@@ -6,15 +6,31 @@ datasource db {
     provider = "postgresql"
 }
 
+enum UserRole {
+    COMMON
+    ORGANIZER
+    ADMIN
+}
+
+enum PlayerPosition {
+    GOL
+    ZAG
+    LAT
+    VOL
+    MEI
+    ATA
+}
+
 model User {
-    id         String   @id @default(uuid()) @db.Uuid
-    name       String   @db.VarChar(255)
-    email      String   @unique @db.VarChar(255)
-    phone      String   @unique @db.VarChar(11)
-    cpf        String   @unique @db.VarChar(11)
-    password   String   @db.VarChar(255)
-    created_at DateTime @default(now()) @db.Timestamptz
-    updated_at DateTime @updatedAt @db.Timestamptz
+    id         String         @id @default(uuid()) @db.Uuid
+    name       String         @db.VarChar(255)
+    nick       String         @unique @db.VarChar(50)
+    email      String         @unique @db.VarChar(255)
+    position   PlayerPosition
+    role       UserRole       @default(COMMON)
+    password   String         @db.VarChar(255)
+    created_at DateTime       @default(now()) @db.Timestamptz
+    updated_at DateTime       @updatedAt @db.Timestamptz
 
     @@map("users")
 }

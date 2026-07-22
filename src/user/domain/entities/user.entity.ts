@@ -1,10 +1,13 @@
 import { Entity } from "@/shared/domain/entities/entity";
+import { PlayerPosition } from "@/user/domain/enums/player-position.enum";
+import { UserRole } from "@/user/domain/enums/user-role.enum";
 
 export type UserProps = {
   name: string;
+  nick: string;
   email: string;
-  phone: string;
-  cpf: string;
+  position: PlayerPosition;
+  role?: UserRole;
   password: string;
   created_at?: Date;
   updated_at?: Date;
@@ -12,7 +15,7 @@ export type UserProps = {
 
 export class UserEntity extends Entity<UserProps> {
   constructor(props: UserProps, id?: string) {
-    super(props, id);
+    super({ ...props, role: props.role ?? UserRole.COMMON }, id);
   }
 
   private validateEmail(email: string): boolean {
@@ -24,16 +27,20 @@ export class UserEntity extends Entity<UserProps> {
     return this.props.name;
   }
 
+  get nick() {
+    return this.props.nick;
+  }
+
   get email() {
     return this.props.email;
   }
 
-  get phone() {
-    return this.props.phone;
+  get position() {
+    return this.props.position;
   }
 
-  get cpf() {
-    return this.props.cpf;
+  get role() {
+    return this.props.role as UserRole;
   }
 
   get password() {
@@ -52,6 +59,10 @@ export class UserEntity extends Entity<UserProps> {
     this.props.name = name;
   }
 
+  private set nick(nick: string) {
+    this.props.nick = nick;
+  }
+
   private set email(email: string) {
     if (!this.validateEmail(email)) {
       throw Error("Invalid email format");
@@ -59,12 +70,12 @@ export class UserEntity extends Entity<UserProps> {
     this.props.email = email;
   }
 
-  private set phone(phone: string) {
-    this.props.phone = phone;
+  private set position(position: PlayerPosition) {
+    this.props.position = position;
   }
 
-  private set cpf(cpf: string) {
-    this.props.cpf = cpf;
+  private set role(role: UserRole) {
+    this.props.role = role;
   }
 
   private set password(password: string) {

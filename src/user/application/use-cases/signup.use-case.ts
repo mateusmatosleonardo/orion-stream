@@ -4,25 +4,19 @@ import { ConflictException } from "@/shared/application/errors/http-exceptions/c
 import { BadRequestException } from "@/shared/application/errors/http-exceptions/bad-request.exception";
 import { UserEntity } from "@/user/domain/entities/user.entity";
 import { UserRepository } from "@/user/domain/repositories/user.respository";
+import { PlayerPosition } from "@/user/domain/enums/player-position.enum";
 
 export namespace SignUpUseCase {
   export type Input = {
     name: string;
+    nick: string;
     email: string;
-    phone: string;
-    cpf: string;
+    position: PlayerPosition;
     password: string;
   };
 
   export type Output = {
     id: string;
-    name: string;
-    email: string;
-    phone: string;
-    cpf: string;
-    password: string;
-    created_at: Date;
-    updated_at: Date;
   };
 
   export class UseCase implements DefaultUseCase<Input, Output> {
@@ -34,9 +28,9 @@ export namespace SignUpUseCase {
     async execute(input: Input): Promise<Output> {
       const requiredFields: (keyof Input)[] = [
         "name",
+        "nick",
         "email",
-        "phone",
-        "cpf",
+        "position",
         "password"
       ];
 
@@ -52,22 +46,17 @@ export namespace SignUpUseCase {
         throw new BadRequestException("Input data not provided", fields);
       }
 
-      const [emailExists, phoneExists, cpfExists] = await Promise.all([
+      const [emailExists, nickExists] = await Promise.all([
         this.userRepository.findByEmail(input.email),
-        this.userRepository.findByPhone(input.phone),
-        this.userRepository.findByCpf(input.cpf)
+        this.userRepository.findByNick(input.nick)
       ]);
 
       if (emailExists) {
         throw new ConflictException("Email already in use");
       }
 
-      if (phoneExists) {
-        throw new ConflictException("Phone already in use");
-      }
-
-      if (cpfExists) {
-        throw new ConflictException("Cpf already in use");
+      if (nickExists) {
+        throw new ConflictException("Nick already in use");
       }
 
       const hashPassword = await this.hashProvider.hash(input.password);
@@ -79,7 +68,7 @@ export namespace SignUpUseCase {
 
       const user = await this.userRepository.insert(entity);
 
-      return user.toJSON();
+      return { id: user.id };
     }
   }
 }

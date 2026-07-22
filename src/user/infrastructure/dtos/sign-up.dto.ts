@@ -1,9 +1,10 @@
 import { SignUpUseCase } from "@/user/application/use-cases/signup.use-case";
+import { PlayerPosition } from "@/user/domain/enums/player-position.enum";
 
 import {
   IsEmail,
+  IsEnum,
   IsNotEmpty,
-  IsPhoneNumber,
   IsString,
   IsStrongPassword,
   MaxLength,
@@ -17,19 +18,20 @@ export class SignUpDto implements SignUpUseCase.Input {
   @IsNotEmpty({ message: "Nome é obrigatório" })
   name!: string;
 
+  @MaxLength(50, { message: "Apelido deve ter no máximo 50 caracteres" })
+  @MinLength(2, { message: "Apelido deve ter no mínimo 2 caracteres" })
+  @IsString({ message: "Apelido deve ser uma string" })
+  @IsNotEmpty({ message: "Apelido é obrigatório" })
+  nick!: string;
+
   @MaxLength(255, { message: "E-mail deve ter no máximo 255 caracteres" })
   @IsEmail({}, { message: "E-mail inválido" })
   @IsNotEmpty({ message: "E-mail é obrigatório" })
   email!: string;
 
-  @IsPhoneNumber("BR", { message: "Número de telefone inválido" })
-  @IsNotEmpty({ message: "Número de telefone é obrigatório" })
-  phone!: string;
-
-  @MaxLength(11, { message: "CPF deve ter no máximo 11 caracteres" })
-  @IsString({ message: "CPF deve ser uma string" })
-  @IsNotEmpty({ message: "CPF é obrigatório" })
-  cpf!: string;
+  @IsEnum(PlayerPosition, { message: "Posição inválida" })
+  @IsNotEmpty({ message: "Posição é obrigatória" })
+  position!: PlayerPosition;
 
   @IsStrongPassword(
     {
