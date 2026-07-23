@@ -4,7 +4,8 @@ import {
   Body,
   Inject,
   Get,
-  Param
+  Param,
+  UseGuards
 } from "@nestjs/common";
 import { SignInUseCase } from "../application/use-cases/signin.use-case";
 import { SignInDto } from "./dtos/sign-in.dto";
@@ -13,6 +14,7 @@ import { SignUpDto } from "./dtos/sign-up.dto";
 import { GetUserByIdUseCase } from "../application/use-cases/get-user-by-id.use-case";
 import { GetUserByIdParamsDto } from "./dtos/get-user-by-id.params.dto";
 import { AuthService } from "@/auth/infrastructure/auth.service";
+import { AuthGuard } from "@/auth/infrastructure/guards/auth.guard";
 
 @Controller()
 export class UserController {
@@ -39,8 +41,9 @@ export class UserController {
     return this.signUpUseCase.execute(signUpDto);
   }
 
+  @UseGuards(AuthGuard)
   @Get("users/:id")
   async getUserById(@Param() params: GetUserByIdParamsDto) {
-    return this.getUserByIdUseCase.execute(params);
+    return this.getUserByIdUseCase.execute({ id: params.id });
   }
 }

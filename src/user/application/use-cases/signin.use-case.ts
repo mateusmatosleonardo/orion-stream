@@ -4,9 +4,6 @@ import { UseCase as DefaultUseCase } from "@/shared/application/use-cases/use-ca
 import { BadRequestException } from "@/shared/application/errors/http-exceptions/bad-request.exception";
 import { UnauthorizedException } from "@/shared/application/errors/http-exceptions/unauthorized.exception";
 
-/**
- * Authenticates a user with email and password.
- */
 export namespace SignInUseCase {
   export type Input = {
     email: string;
