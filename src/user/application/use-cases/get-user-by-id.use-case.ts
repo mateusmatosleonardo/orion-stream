@@ -4,6 +4,9 @@ import { UseCase as DefaultUseCase } from "@/shared/application/use-cases/use-ca
 import { UserRepository } from "@/user/domain/repositories/user.respository";
 import { PlayerPosition } from "@/user/domain/enums/player-position.enum";
 
+/**
+ * Retrieves a user profile by id.
+ */
 export namespace GetUserByIdUseCase {
   export type Input = {
     id: string;

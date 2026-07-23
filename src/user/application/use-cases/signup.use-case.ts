@@ -6,6 +6,9 @@ import { UserEntity } from "@/user/domain/entities/user.entity";
 import { UserRepository } from "@/user/domain/repositories/user.respository";
 import { PlayerPosition } from "@/user/domain/enums/player-position.enum";
 
+/**
+ * Registers a new user account.
+ */
 export namespace SignUpUseCase {
   export type Input = {
     name: string;
