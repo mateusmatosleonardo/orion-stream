@@ -1,0 +1,11 @@
+node_modules/
+dist/
+
+# Media (paths under services/media-server)
+services/media-server/output/**/*.ts
+services/media-server/output/**/*.m4s
+services/media-server/output/**/*.m3u8
+services/media-server/raw/**/*.mp4
+
+# Environment variables
+.env

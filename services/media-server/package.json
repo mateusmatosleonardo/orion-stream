@@ -1,0 +1,27 @@
+{
+  "name": "media-server",
+  "version": "1.0.0",
+  "description": "media server",
+  "license": "ISC",
+  "author": "Mateus Matos Leonardo",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "hls:encode": "node src/scripts/encode-hls.js",
+    "build": "tsc",
+    "start": "tsx src/index.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "ffmpeg-static": "^5.2.0",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2"
+  }
+}
